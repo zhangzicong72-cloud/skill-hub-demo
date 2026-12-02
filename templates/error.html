@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · {{ platform_name }}{% endblock %}
+{% block body %}
+<div class="err">
+  <p class="code">{{ code }}</p>
+  <h1>{{ title }}</h1>
+  <p class="hint-big">{{ hint }}</p>
+  <p class="ops">
+    <a class="btn" href="{{ url_for('views.index') }}">回工作台</a>
+    {% if current_user %}<a class="btn ghost" href="{{ url_for('views.stats') }}">看使用统计</a>{% endif %}
+  </p>
+  <details class="tech">
+    <summary>技术信息（排障时用）</summary>
+    <pre>path: {{ path }}
+method: {{ method }}</pre>
+  </details>
+</div>
+{% endblock %}

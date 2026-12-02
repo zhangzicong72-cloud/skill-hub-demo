@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}使用统计 · {{ platform_name }}{% endblock %}
+{% block body %}
+<h1 class="page-h">使用统计</h1>
+<p class="lede small">
+  数据来自平台自己的请求记录：一次连续使用算一次会话，间隔超过 30 分钟重新计数。
+  这里展示的是「谁、用了哪个系统、用了多久」，不采集页面内容与操作明细。
+</p>
+
+<dl class="kpi wide">
+  <div><dt>累计会话</dt><dd>{{ stats.sessions }}</dd></div>
+  <div><dt>独立使用者</dt><dd>{{ stats.users }}</dd></div>
+  <div><dt>累计时长</dt><dd>{{ humanize(stats.seconds) }}</dd></div>
+  <div><dt>覆盖系统</dt><dd>{{ stats.skills|length }}</dd></div>
+</dl>
+
+<h2 class="sec">按系统</h2>
+<table class="tbl">
+  <thead><tr><th>系统</th><th class="num">会话</th><th class="num">使用者</th><th class="num">时长</th></tr></thead>
+  <tbody>
+  {% for r in stats.skills %}
+    <tr>
+      <td>{{ names.get(r.skill_id, r.skill_id) }}</td>
+      <td class="num">{{ r.sessions }}</td>
+      <td class="num">{{ r.users }}</td>
+      <td class="num">{{ humanize(r.sec) }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4" class="empty">暂无数据</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<p class="hint">真实部署时这份数据用于「该继续投入哪个系统」的判断，也用于向业务方解释用量。</p>
+{% endblock %}

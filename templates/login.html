@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}登录 · {{ platform_name }}{% endblock %}
+{% block body %}
+<div class="login">
+  <div class="login-card">
+    <h1>登录工作台</h1>
+    <p class="sub">演示环境：账号 <code>demo</code> / 密码 <code>demo1234</code>（可用环境变量覆盖）</p>
+    {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+    <form method="post">
+      <label>账号<input name="username" autocomplete="username" autofocus required></label>
+      <label>密码<input name="password" type="password" autocomplete="current-password" required></label>
+      <label class="check"><input type="checkbox" name="remember"> 记住我（7 天）</label>
+      <button type="submit">进入</button>
+    </form>
+    <p class="hint">真实系统应接入统一身份认证，这里保留最简登录以便本地演示。</p>
+  </div>
+</div>
+{% endblock %}

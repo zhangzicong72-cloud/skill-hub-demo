@@ -1,0 +1,46 @@
+{
+  "platform": "Skill Hub Demo",
+  "version": "demo-1.0",
+  "feedback": "https://example.com/feedback",
+  "skills": [
+    {
+      "id": "doc-center",
+      "name": "文档中心",
+      "type": "web",
+      "version": "1.4.0",
+      "desc": "把散落的使用指引、模板与培训材料归到一处，支持按标签检索与在线预览。",
+      "url": "http://127.0.0.1:8000/demo/downstream",
+      "path": "/tools/doc-center",
+      "tags": ["文档", "检索"]
+    },
+    {
+      "id": "form-builder",
+      "name": "表单与问卷",
+      "type": "web",
+      "version": "1.2.1",
+      "desc": "拖拽生成表单，支持语音填写与题目热更新，已发链接不会因改题失效。",
+      "url": "http://127.0.0.1:8001/?ticket=",
+      "path": "/tools/form-builder",
+      "tags": ["表单", "移动端"]
+    },
+    {
+      "id": "data-check",
+      "name": "数据核对",
+      "type": "web",
+      "version": "0.9.0",
+      "desc": "两张表按指定列对齐比对，标出不一致的行，并保持原始顺序导出。",
+      "url": "http://127.0.0.1:8002/?ticket=",
+      "path": "/tools/data-check",
+      "tags": ["校验", "导出"]
+    },
+    {
+      "id": "batch-rename",
+      "name": "批量重命名",
+      "type": "exe",
+      "version": "1.0.3",
+      "desc": "本地运行的桌面小工具，按规则批量改名并生成可回滚的操作日志。",
+      "entry": "BatchRename.exe",
+      "tags": ["桌面", "离线"]
+    }
+  ]
+}

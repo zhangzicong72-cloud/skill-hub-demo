@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}下游示例系统{% endblock %}
+{% block body %}
+<div class="downstream">
+  <h1>下游示例系统</h1>
+  {% if ok %}
+    <p class="ok">✓ 票据校验通过 · 用户 <b>{{ username }}</b> · 用途 <code>{{ skill }}</code></p>
+    <p class="lede small">
+      这个页面代表「另一个系统」。它没有自己的账号体系，只做一件事：
+      用共享密钥验证平台签发的 HMAC 票据，并检查 <code>exp</code> 是否过期、<code>s</code>（用途）是否匹配。
+    </p>
+  {% else %}
+    <p class="bad">✕ {{ reason }}</p>
+    <p class="lede small">请回到工作台重新点一次「打开」，票据有效期默认 120 秒。</p>
+  {% endif %}
+  <p><a class="btn" href="{{ url_for('views.index') }}">回工作台</a></p>
+</div>
+{% endblock %}

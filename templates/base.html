@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ platform_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ url_for('views.index') }}">
+    <span class="mark">S</span>
+    <span class="mark-txt">{{ platform_name }}</span>
+  </a>
+  <nav class="nav">
+    {% if current_user %}
+      <a href="{{ url_for('views.index') }}">工作台</a>
+      <a href="{{ url_for('views.stats') }}">使用统计</a>
+      <a href="{{ url_for('views.healthz') }}">探活</a>
+      <span class="who">{{ current_user.name }}</span>
+      <a class="ghost" href="{{ url_for('views.logout') }}">退出</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="wrap">
+  {% block body %}{% endblock %}
+</main>
+<footer class="foot">
+  <span>Skill Hub Demo · 仅用于架构演示，页面内所有系统与数据均为示例</span>
+  <span>Flask + SQLite · 无外部依赖</span>
+</footer>
+</body>
+</html>

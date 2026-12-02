@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">清单驱动 · 统一入口</p>
+    <h1>{{ web_skills|length + exe_skills|length }} 个工具，一处登录，一套统计</h1>
+    <p class="lede">
+      首页的每一张卡片都由 <code>skills.example.json</code> 生成：新增工具只改清单，
+      不改代码。点「打开」时平台签一张 120 秒的票据交给下游，下游校验后不再要求二次登录。
+    </p>
+  </div>
+  <dl class="kpi">
+    <div><dt>系统</dt><dd>{{ web_skills|length + exe_skills|length }}</dd></div>
+    <div><dt>累计会话</dt><dd>{{ stats.sessions }}</dd></div>
+    <div><dt>使用者</dt><dd>{{ stats.users }}</dd></div>
+    <div><dt>累计时长</dt><dd>{{ humanize(stats.seconds) }}</dd></div>
+  </dl>
+</section>
+
+{% if web_skills %}
+<h2 class="sec">在线系统</h2>
+<div class="cards">
+  {% for s in web_skills %}
+  <article class="card">
+    <div class="card-hd">
+      <h3>{{ s.name }}</h3>
+      {% if s.version %}<span class="ver">{{ s.version }}</span>{% endif %}
+    </div>
+    <p>{{ s.desc }}</p>
+    <div class="tags">{% for t in s.tags %}<span>{{ t }}</span>{% endfor %}</div>
+    <a class="open" href="{{ url_for('views.enter', skill_id=s.id) }}">打开 →</a>
+  </article>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if exe_skills %}
+<h2 class="sec">桌面工具</h2>
+<div class="cards">
+  {% for s in exe_skills %}
+  <article class="card muted">
+    <div class="card-hd"><h3>{{ s.name }}</h3><span class="ver">桌面</span></div>
+    <p>{{ s.desc }}</p>
+    <div class="tags">{% for t in s.tags %}<span>{{ t }}</span>{% endfor %}</div>
+    <span class="open off">下载安装包</span>
+  </article>
+  {% endfor %}
+</div>
+{% endif %}
+
+<h2 class="sec">最近使用</h2>
+{% if stats.recent %}
+<table class="tbl">
+  <thead><tr><th>系统</th><th>账号</th><th>时间</th></tr></thead>
+  <tbody>
+  {% for r in stats.recent %}
+    <tr><td>{{ names.get(r.skill_id, r.skill_id) }}</td><td>{{ r.user_id or '匿名' }}</td><td>{{ r.last_at }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">还没有使用记录。点开任意系统后再回到首页，这里就会出现一条。</p>
+{% endif %}
+{% endblock %}
